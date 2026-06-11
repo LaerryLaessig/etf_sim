@@ -1,16 +1,38 @@
-# React + Vite
+# etf_sim
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Dieses Projekt ist eine Simulation für ETFs, die Benutzern helfen soll, ihren ETF-Sparplan und ihre Rentenphase zu prognostizieren.
 
-Currently, two official plugins are available:
+## Funktionen
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+*   **ETF-Sparplan & Rentenphasen-Prognose**: Bietet eine detaillierte Simulation der Entwicklung eines ETF-Sparplans über Anspar- und Auszahlungsphasen hinweg.
+*   **Anpassbare Parameter**: Benutzer können verschiedene Parameter wie Startkapital, monatliche Einzahlungen, erwartete Renditen, Inflationsrate, Dauer der Anspar- und Auszahlungsphasen sowie Steuersätze anpassen.
+*   **Einmalzahlungen**: Möglichkeit, einmalige Ein- oder Auszahlungen zu bestimmten Zeitpunkten hinzuzufügen.
+*   **Referenzplan-Vergleich**: Benutzer können einen Plan "fixieren" und die aktuelle Simulation damit vergleichen, um Abweichungen zu erkennen.
+*   **Erfassung realer Depotstände**: Die Anwendung ermöglicht die Eingabe tatsächlicher Depotstände, um die Prognose mit der Realität abzugleichen und Abweichungen zu visualisieren.
+*   **Integration weiterer Renten**: Berücksichtigt die gesetzliche Rente, betriebliche und private Altersvorsorge in der Gesamtrentenberechnung.
+*   **Kaufkraftberechnung**: Zeigt die Kaufkraft des Kapitals und der Renten unter Berücksichtigung der Inflation an.
+*   **Dynamische Tabellenansicht**: Eine detaillierte Jahresübersicht mit anpassbaren Spalten (z.B. Ein-/Auszahlungen, Rendite, Kapital, Kaufkraft).
+*   **Persistenz**: Alle Eingaben und Einstellungen werden lokal im Browser gespeichert.
+*   **Drag-and-Drop Sidebar**: Die Abschnitte in der Seitenleiste können per Drag-and-Drop neu angeordnet werden.
 
-## React Compiler
+## Installation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Um die Projektabhängigkeiten zu installieren, führen Sie aus:
 
-## Expanding the ESLint configuration
+```bash
+npm install
+# oder
+yarn install
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Nutzung
+
+Um den Entwicklungsserver zu starten, führen Sie aus:
+
+```bash
+npm start
+# oder
+yarn start
+```
+
+Dies öffnet die Anwendung in Ihrem Browser unter `http://localhost:3000`.

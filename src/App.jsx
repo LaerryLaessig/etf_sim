@@ -85,7 +85,7 @@ export default function App() {
     { id: 'depositsPayout', label: 'Ein-/Auszahlung', defaultMobileVisible: false },
     { id: 'interest', label: 'Rendite', defaultMobileVisible: false },
     { id: 'monthlyNetto', label: 'Gesamt-Rente', defaultMobileVisible: true },
-    { id: 'capital', label: `ETF Guthaben (Ende ${values.startYear + values.durationSavings})`, defaultMobileVisible: true },
+    { id: 'capital', label: `ETF Guthaben (Ende des Jahres)`, defaultMobileVisible: true },
     { id: 'planDelta', label: 'Plan-Abweichung', defaultMobileVisible: !!values.plan },
     { id: 'actualValue', label: 'Echter Stand', defaultMobileVisible: (values.actualValues || []).length > 0 },
     { id: 'purchasingPower', label: `Kaufkraft (Sicht ${currentYear})`, defaultMobileVisible: true },
@@ -290,8 +290,28 @@ function Sidebar({ values, effectivePlan, updateValue, addOneTimePayment, remove
     ),
     payout: (
       <FormSection key="payout" title="5. Auszahlungsphase (ETF)">
-        <InputGroup label="Rendite-Entnahmeanteil" name="payoutRatio" value={values.payoutRatio} unit="%" step="5" help={HELP_TEXTS.payoutRatio} onChange={updateValue} />
-        <InputGroup label="Rendite p.a." name="yieldPayout" value={values.yieldPayout} unit="%" step="0.1" help={HELP_TEXTS.yieldPayout} onChange={updateValue} />
+        <SelectGroup
+          label="Auszahlungsstrategie"
+          name="payoutStrategy"
+          value={values.payoutStrategy}
+          options={[
+            { value: 'yieldOnly', label: 'Nur Rendite entnehmen', help: HELP_TEXTS.payoutStrategyYieldOnly },
+            { value: 'fixedAmount', label: 'Fester Betrag', help: HELP_TEXTS.payoutStrategyFixedAmount },
+            { value: 'fixedPercentage', label: 'Fester Prozentsatz', help: HELP_TEXTS.payoutStrategyFixedPercentage },
+          ]}
+          help={HELP_TEXTS.payoutStrategy}
+          onChange={updateValue}
+        />
+        {values.payoutStrategy === 'yieldOnly' && (
+          <InputGroup label="Rendite-Entnahmeanteil" name="yieldPayoutRatio" value={values.yieldPayoutRatio} unit="%" step="5" help={HELP_TEXTS.yieldPayoutRatio} onChange={updateValue} />
+        )}
+        {values.payoutStrategy === 'fixedAmount' && (
+          <InputGroup label="Monatliche Entnahme" name="fixedPayoutAmount" value={values.fixedPayoutAmount} unit="€" step="10" help={HELP_TEXTS.fixedPayoutAmount} onChange={updateValue} />
+        )}
+        {values.payoutStrategy === 'fixedPercentage' && (
+          <InputGroup label="Jährlicher Entnahmeprozentsatz" name="fixedPayoutPercentage" value={values.fixedPayoutPercentage} unit="%" step="0.1" help={HELP_TEXTS.fixedPayoutPercentage} onChange={updateValue} />
+        )}
+        <InputGroup label="Erwartete Rendite p.a." name="yieldPayout" value={values.yieldPayout} unit="%" step="0.1" help={HELP_TEXTS.yieldPayout} onChange={updateValue} />
         <InputGroup label="Dauer Auszahlungsphase" name="durationPayout" value={values.durationPayout} unit="Jahre" help={HELP_TEXTS.durationPayout} onChange={updateValue} />
         <InputGroup label="Kapitalertragssteuer" name="taxRate" value={values.taxRate} unit="%" step="0.005" help={HELP_TEXTS.taxRate} onChange={updateValue} />
         <InputGroup label="Teilfreistellung" name="taxExemption" value={values.taxExemption} unit="%" help={HELP_TEXTS.taxExemption} onChange={updateValue} />
@@ -383,6 +403,33 @@ function InputGroup({ label, name, value, unit, step = "1", help, onChange }) {
       <div className="relative flex items-center">
         <input type="number" name={name} value={value} step={step} onChange={(e) => onChange(name, parseFloat(e.target.value) || 0)} className="w-full bg-[#2a2a2a] border border-[#333] rounded px-3 py-2 text-white focus:outline-none focus:border-[#29b6f6] transition-colors pr-12 text-sm" />
         {unit && <span className="absolute right-3 text-gray-500 text-xs pointer-events-none">{unit}</span>}
+      </div>
+    </div>
+  );
+}
+
+function SelectGroup({ label, name, value, options, help, onChange }) {
+  return (
+    <div className="mb-4 last:mb-0">
+      <div className="flex items-center gap-1.5 mb-1 text-left">
+        <label className="block text-xs text-gray-400">{label}</label>
+        {help && <Tooltip content={help} position="bottom-full" arrowPosition="left-2"><Info size={12} className="text-gray-600 hover:text-[#29b6f6] cursor-help transition-colors" /></Tooltip>}
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {options.map((option) => (
+          <Tooltip key={option.value} content={option.help}>
+            <button
+              onClick={() => onChange(name, option.value)}
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors border ${
+                value === option.value
+                  ? 'bg-[#29b6f6]/20 text-[#29b6f6] border-[#29b6f6]/50'
+                  : 'bg-[#2a2a2a] text-gray-400 border-[#333] hover:bg-[#3a3a3a]'
+              }`}
+            >
+              {option.label}
+            </button>
+          </Tooltip>
+        ))}
       </div>
     </div>
   );

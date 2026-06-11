@@ -7,7 +7,11 @@ export const DEFAULTS = {
   yearlyOneTimeInvestment: 2000,
   yieldSavings: 6.0,
   durationSavings: 30,
-  payoutRatio: 100,
+  // Payout Strategy
+  payoutStrategy: 'yieldOnly', // 'yieldOnly', 'fixedAmount', 'fixedPercentage'
+  yieldPayoutRatio: 100, // formerly payoutRatio
+  fixedPayoutAmount: 1500, // monthly amount
+  fixedPayoutPercentage: 4.0, // annual percentage of capital
   yieldPayout: 5.0,
   durationPayout: 25,
   taxRate: 26.375,
@@ -36,7 +40,13 @@ export const HELP_TEXTS = {
   yearlyOneTimeInvestment: "Zusätzliche Einzahlung, die einmal pro Jahr am Ende erfolgt (z. B. Bonus).",
   yieldSavings: "Erwartete durchschnittliche Rendite p.a. während des Vermögensaufbaus.",
   durationSavings: "Anzahl der Jahre, über die Vermögen aufgebaut wird.",
-  payoutRatio: "Wie viel Prozent der jährlich erwirtschafteten Rendite entnommen werden (z. B. 100% = Kapitalerhalt).",
+  payoutStrategy: "Wähle, wie das Kapital in der Auszahlungsphase entnommen werden soll.",
+  payoutStrategyYieldOnly: "Es wird nur ein bestimmter Prozentsatz der jährlich erwirtschafteten Rendite entnommen. Das ursprüngliche Kapital bleibt dabei (idealerweise) erhalten.",
+  payoutStrategyFixedAmount: "Es wird ein fester monatlicher Betrag entnommen, der jährlich um die Inflationsrate angepasst wird, um die Kaufkraft zu erhalten.",
+  payoutStrategyFixedPercentage: "Es wird ein fester Prozentsatz des aktuellen Depotwerts pro Jahr entnommen (z.B. die 4%-Regel). Die Entnahme passt sich so der Marktentwicklung an.",
+  yieldPayoutRatio: "Wie viel Prozent der jährlich erwirtschafteten Rendite entnommen werden (z. B. 100% = Kapitalerhalt).",
+  fixedPayoutAmount: "Der monatliche Betrag, der in der Auszahlungsphase entnommen werden soll (wird inflationsbereinigt).",
+  fixedPayoutPercentage: "Der jährliche Prozentsatz des aktuellen Depotwerts, der entnommen werden soll (z.B. 4%-Regel).",
   yieldPayout: "Erwartete Rendite während der Auszahlungsphase (meist konservativer gewählt).",
   durationPayout: "Anzahl der Jahre, in denen die Rente ausgezahlt werden soll.",
   taxRate: "Abgeltungsteuer (25%) + Soli (5,5% von der Steuer) = 26,375%. Ohne Kirchensteuer.",
