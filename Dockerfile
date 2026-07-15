@@ -1,5 +1,5 @@
 # --- Build Stage ---
-FROM node:18-alpine as builder
+FROM node:24-alpine as builder
 
 # Set the working directory in the container
 WORKDIR /app
@@ -20,7 +20,7 @@ RUN npm run build
 FROM nginx:alpine
 
 # Copy the built files from the builder stage to Nginx's public directory
-COPY --from=builder /app/build /usr/share/nginx/html
+COPY --from=builder /app/dist /usr/share/nginx/html
 
 # Expose port 80 (default for Nginx)
 EXPOSE 80
